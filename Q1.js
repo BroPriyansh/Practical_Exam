@@ -80,6 +80,11 @@ app.put('/product/:id',(req,res) => {
     res.json(pro)
 })
 
+app.get('/product/out-of-stock',(req,res) => {
+    const out = product.filter(p => p.stock === 0)
+    res.json(out)
+})
+
 app.delete('/product/:id',(req,res) => {
     const id = parseInt(req.params.id)
     const pro = product.find(p => p.id === id)
