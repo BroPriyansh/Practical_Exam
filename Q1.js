@@ -22,7 +22,7 @@
 // GET /products/out-of-stock
 
 // Return all products with stock = 0.
-// leave mongodb jusrt create the api
+// leave mongodb just create the api
 
 const express = require('express')
 const app = express()
@@ -50,7 +50,7 @@ app.get('/product/:id',(req,res) => {
     const id = parseInt(req.params.id)
     const pro = product.find(p => p.id === id)
     if(!pro){
-        return res.status(400).json({error : "No product found"})
+        return res.status(404).json({error : "No product found"})
     }
     res.json(pro)
 })
@@ -59,8 +59,25 @@ app.put('/product/:id',(req,res) => {
     const id = parseInt(req.params.id)
     const pro = product.find(p=>p.id === id)
     if(!pro){
-        return res.status(400).json({error : "No product found"})
+        return res.status(404).json({error : "No product found"})
     }
+    const {title,price,stock} = req.body
+    if(title){
+        pro.title = title
+    }
+    if(price !== undefined){
+        if(price < 0){
+            return res.status(400).json({error : "Price not feasible"})
+        }
+        pro.price = price
+    }
+    if(stock !== undefined){
+        if(stock < 0){
+            return res.status(400).json({error : "Stock amount very less"})
+        }
+        pro.stock = stock
+    }
+    res.json(pro)
 })
 
 app.delete('/product/:id',(req,res) => {
@@ -73,3 +90,6 @@ app.delete('/product/:id',(req,res) => {
     res.json({message : "Product deleted successfully"})
 })
 
+app.listen(3000)
+
+console.log("Server listening on port 3000")
